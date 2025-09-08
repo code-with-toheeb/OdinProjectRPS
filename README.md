@@ -24,7 +24,7 @@ The computer randomly selects rock, paper, or scissors each round, and scores ar
 ---
 
 ## 📂 Project Structure
-rock-paper-scissors/
+OdinProjectRPS/
 │── index.html    
 │── script.js       
 │── README.md       
