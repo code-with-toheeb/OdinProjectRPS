@@ -1,63 +1,111 @@
 let humanScore = 0
 let computerScore = 0
+const playground = document.querySelector('#roundAnnounce');
+const btns = document.querySelectorAll('.rps-btn');
+const humanPick = document.querySelector("#humanPick");
+const computerPick = document.querySelector("#computerPick")
+
+const announceRoundWinner = document.querySelector("#announceRoundWinner")
+const displayHumanRoundScore = document.querySelector("#displayHumanRoundScore")
+const displayComputerRoundScore = document.querySelector('#displayComputerRoundScore');
+
+
+
 
 function getComputerChoice(){
-	let computer_memory = ["rock", "paper", "scissors"]
+	let computer_memory = ["ROCK", "PAPER", "SCISSORS"]
 	return computer_memory[Math.floor(Math.random() * 3)]
 }
 
-
-function getHumanChoice(){
-	let user_pick = prompt("Users should pick from Rock, Paper, Scissors")
-
-	return user_pick
+function getHumanChoice(choice){
+	
+	return choice;
 }
+
+function displayComputerPick(choice){
+
+
+	computerPick.textContent = 	`Computer Choice: ${choice}`
+
+}
+
+
+function displayHumanChoice(choice){
+
+	humanPick.textContent = `You Chose: ${choice}`;
+
+}
+
+
 
 function getRound(humanChoice, computerChoice){
-	if (humanChoice === "paper" && computerChoice === 'rock'){
-		console.log('Paper covers Rock. Human win this round!')
+	
+	announceRoundWinner.textContent = "";
+	displayHumanRoundScore.textContent = "";
+	displayComputerRoundScore.textContent = "";
+
+	if (humanChoice === "PAPER" && computerChoice === 'ROCK'){
+		announceRoundWinner.textContent = 'Paper covers Rock. Human win this round!'
 		humanScore += 1
-	}else if(humanChoice === 'rock' && computerChoice === 'scissors'){
-		console.log('Rock crushes Scissors. Human win this round!')
+		displayHumanRoundScore.textContent = `Human Score: ${humanScore}`
+		displayComputerRoundScore.textContent = `Computer Score: ${computerScore}`
+
+		
+	}else if(humanChoice === 'ROCK' && computerChoice === 'SCISSORS'){
+		announceRoundWinner.textContent = 'Rock crushes Scissors. Human win this round!'
 		humanScore += 1
-	}else if(humanChoice === 'scissors' && computerChoice === 'paper'){
-		console.log('Scissors cut paper. Human win this round!')
+		displayHumanRoundScore.textContent = `Human Score: ${humanScore}`
+		displayComputerRoundScore.textContent = `Computer Score: ${computerScore}`
+
+	}else if(humanChoice === 'SCISSORS' && computerChoice === 'PAPER'){
+		announceRoundWinner.textContent = 'Scissors cut paper. Human win this round!'
 		humanScore += 1
-	}else if (computerChoice === "paper" && humanChoice === 'rock'){
-		console.log('Paper covers Rock. Computer win this round!')
+		displayHumanRoundScore.textContent = `Human Score: ${humanScore}`
+		displayComputerRoundScore.textContent = `Computer Score: ${computerScore}`
+
+	}else if (computerChoice === "PAPER" && humanChoice === 'ROCK'){
+		announceRoundWinner.textContent = 'Paper covers Rock. Computer win this round!'
 		computerScore += 1
-	}else if(computerChoice === 'rock' && humanChoice === 'scissors'){
-		console.log('Rock crushes Scissors. Computer win this round!')
+		displayHumanRoundScore.textContent = `Human Score: ${humanScore}`
+		displayComputerRoundScore.textContent = `Computer Score: ${computerScore}`
+		
+
+	}else if(computerChoice === 'ROCK' && humanChoice === 'SCISSORS'){
+		announceRoundWinner.textContent = 'Rock crushes Scissors. Computer win this round!'
 		computerScore += 1
-	}else if(computerChoice === 'scissors' && humanChoice === 'paper'){
-		console.log('Scissors cut paper. Computer win this round!')
+		displayHumanRoundScore.textContent = `Human Score: ${humanScore}`
+		displayComputerRoundScore.textContent = `Computer Score: ${computerScore}`
+
+	}else if(computerChoice === 'SCISSORS' && humanChoice === 'PAPER'){
+		announceRoundWinner.textContent = 'Scissors cut paper. Computer win this round!'
 		computerScore += 1
+		displayHumanRoundScore.textContent = `Human Score: ${humanScore}`
+		displayComputerRoundScore.textContent = `Computer Score: ${computerScore}`
+
 	}else{
-		console.log("It's a draw")
+		announceRoundWinner.textContent = "It's a draw"
+		displayHumanRoundScore.textContent = `Human Score: ${humanScore}`
+		displayComputerRoundScore.textContent = `Computer Score: ${computerScore}`
+
 	}
+
+
 }
 
 
+btns.forEach((button) => 
+{
+	button.addEventListener('click', () =>
+	{
+		const humanC = getHumanChoice(button.textContent.toUpperCase());
+		const computerC = getComputerChoice();
+
+		displayHumanChoice(button.textContent);
+		displayComputerPick(computerC);
+		
+		getRound(humanC, computerC);
+
+	})
+})
 
 
-function playGame(){
-	let number_of_round = 0
-
-	while (number_of_round < 5){
-		let humanChoice = getHumanChoice()
-		let computerChoice = getComputerChoice()
-		let round = getRound(humanChoice, computerChoice)
-		number_of_round++
-	}
-
-	if (humanScore > computerScore){
-		console.log("Human wins the game!")
-	}else if(computerScore > humanScore){
-		console.log("Computer wins the game!")
-	}else{
-		console.log("The game is a draw ")
-	}
-
-}
-
-playGame()
